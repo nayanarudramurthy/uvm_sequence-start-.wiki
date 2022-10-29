@@ -3,5 +3,21 @@ By calling the start() method of a sequence and supplying a pointer to the seque
 
      virtual task start ( uvm_sequencer_base sequencer,      
                          uvm_sequence_base parent_sequence = null,    
-                         int this_priority = -1,         
-                         bit call_pre_post = 1);        
+                         int this_priority = 1,         
+                         bit call_pre_post = 1);   
+
+| Arguements |Description|   
+|:-----------|:---------|     
+| sequencer | It is necessary to provide the sequencer on which to start a sequence |    
+| parent_sequence | The sequence from which the current one was called is referred to as the parent_sequence. If parent_sequence = null, then this parent is the root parent sequence|       
+|this_priority| By default this_priority takes the priority of its parent sequence |   
+|call_pre_post | By default call_pre_post = 1, then pre_body and post_body will be called. If call_pre_post = 0, then pre_body and post_body will not be called |     
+
+
+During sequence execution following methods is called.   
+
+| Method type |Methods|Description|      
+|:-----------|:---------|:---------|     
+|task | pre_start | 
+|task | pre_body |  
+|task | pre_do |
