@@ -37,7 +37,7 @@ During sequence execution following methods are called.
    1. mid_do and post_do are always function.       
    2. pre_start and post_start are always called.   
 
-* Example   
+**Example**   
 
         class sequence1 extends uvm_sequence#(transaction);   
           `uvm_object_utils(sequence1)   
@@ -103,4 +103,13 @@ During sequence execution following methods are called.
 
           virtual task run_phase(uvm_phase phase);
            s.start(env.a.seqr,null,0,1);
-          endtask
+          endtask    
+
+**Output**  
+ If call_pre_post = 1, pre_body and post_body will be called.   
+![call_pre_post = 1](https://user-images.githubusercontent.com/113421183/198844958-c1d1e7f5-bf07-48f0-bb52-ebd5cbf4905e.png)
+
+ If call_pre_post = 0, pre_body and post_body will not be called.   
+![call_pre_post = 0](https://user-images.githubusercontent.com/113421183/198844979-b15a45dd-e04e-4e4f-8841-f5c70fb6ff1e.png)
+
+
