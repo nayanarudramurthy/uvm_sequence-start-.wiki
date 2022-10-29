@@ -65,7 +65,7 @@ During sequence execution following methods are called.
           virtual task body();
            `uvm_info("SEQ1","Body",UVM_MEDIUM)
             repeat(2) begin
-            req=transaction::type_id::create("req");
+            req=transaction::type_id::create("req");  
             start_item(req);
             assert(req.randomize());
             finish_item(req);
@@ -102,14 +102,15 @@ During sequence execution following methods are called.
           endfunction
 
           virtual task run_phase(uvm_phase phase);
-           s.start(env.a.seqr,null,0,1);
+           s.start(env.a.seqr,null,0,1); // call_pre_post = 1
           endtask    
 
 **Output**  
- If call_pre_post = 1, pre_body and post_body will be called.   
+
+ If call_pre_post = 1, pre_body and post_body will be executed.   
 ![call_pre_post = 1](https://user-images.githubusercontent.com/113421183/198844958-c1d1e7f5-bf07-48f0-bb52-ebd5cbf4905e.png)
 
- If call_pre_post = 0, pre_body and post_body will not be called.   
+ If call_pre_post = 0, pre_body and post_body will not be executed.   
 ![call_pre_post = 0](https://user-images.githubusercontent.com/113421183/198844979-b15a45dd-e04e-4e4f-8841-f5c70fb6ff1e.png)
 
 
