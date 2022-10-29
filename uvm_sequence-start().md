@@ -14,7 +14,7 @@ By calling the start() method of a sequence and supplying a pointer to the seque
 |call_pre_post | By default call_pre_post = 1, then pre_body and post_body will be called. If call_pre_post = 0, then pre_body and post_body will not be called |     
 
 
-During sequence execution following methods is called.   
+During sequence execution following methods are called.   
 
 | Method type |Methods|Description|      
 |:-----------|:---------|:---------|     
@@ -26,3 +26,7 @@ During sequence execution following methods is called.
 |function|post_do|
 |task|post_body|
 |task|post_start|
+
+**Note**  
+   1. mid_do and post_do are always function.       
+   2. pre_start and post_start are always called.     
