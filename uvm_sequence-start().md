@@ -20,4 +20,9 @@ During sequence execution following methods is called.
 |:-----------|:---------|:---------|     
 |task | pre_start | 
 |task | pre_body |  
-|task | pre_do |
+|task | pre_do |  
+|function|mid_do|
+|task|body|
+|function|post_do|
+|task|post_body|
+|task|post_start|
