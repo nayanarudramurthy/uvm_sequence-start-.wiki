@@ -35,4 +35,72 @@ During sequence execution following methods are called.
 
 **Note**  
    1. mid_do and post_do are always function.       
-   2. pre_start and post_start are always called.     
+   2. pre_start and post_start are always called.   
+
+* Example   
+
+     class sequence1 extends uvm_sequence#(transaction);
+      `uvm_object_utils(sequence1)
+ 
+       function new(input string name="sequence1");
+         super.new(name);
+       endfunction
+ 
+       virtual task pre_start();
+        `uvm_info("SEQ1","Pre-Start",UVM_MEDIUM)
+       endtask
+       
+       virtual task pre_body();
+        `uvm_info("SEQ1","Pre-Body",UVM_MEDIUM)
+       endtask
+ 
+       virtual task pre_do(bit is_item);
+        `uvm_info("SEQ1","Pre-Do",UVM_MEDIUM)
+       endtask
+ 
+       virtual function void mid_do(uvm_sequence_item this_item);
+        `uvm_info("SEQ1","Mid-Do",UVM_MEDIUM)
+       endfunction
+ 
+       virtual task body();
+        `uvm_info("SEQ1","Body",UVM_MEDIUM)
+         repeat(2) begin
+         req=transaction::type_id::create("req");
+         start_item(req);
+         assert(req.randomize());
+         finish_item(req);
+         end
+       endtask
+ 
+       virtual function void post_do(uvm_sequence_item this_item);
+        `uvm_info("SEQ1","Post-Do",UVM_MEDIUM)
+       endfunction
+ 
+       virtual task post_body();
+        `uvm_info("SEQ1","Post-Body",UVM_MEDIUM)
+       endtask
+ 
+       virtual task post_start();
+        `uvm_info("SEQ1","Post-Start",UVM_MEDIUM)
+       endtask
+
+     endclass                                                                  
+
+     class test extends uvm_test;
+      `uvm_component_utils(test)
+
+       sequence1 s;
+       environment env;
+       function new(string name="test",uvm_component parent=null);
+         super.new(name,parent);
+       endfunction
+
+       virtual function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
+        env = environment::type_id::create("env",this);
+        s=sequence1::type_id::create("s");
+       endfunction
+
+       virtual task run_phase(uvm_phase phase);
+        s.start(env.a.seqr,null,0,1);
+       endtask
