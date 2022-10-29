@@ -1,6 +1,12 @@
 # Starting the Sequence  
 By calling the start() method of a sequence and supplying a pointer to the sequencer it will use to transmit sequence items to a driver, a sequence can be started. In the sequence, the body task is run after the start() method assigns the sequencer pointer to the sequencer handle called m_sequencer. The start method returns when the sequence body task is completed. Start() is a blocking function since it waits for the body task to complete and thus requires interaction with a driver.   
 
+The sequence will get executed upon calling the start of the sequence from the test.    
+  
+     sequence_name.start(sequencer_name);   
+
+**Start method definition** 
+
      virtual task start ( uvm_sequencer_base sequencer,      
                          uvm_sequence_base parent_sequence = null,    
                          int this_priority = 1,         
@@ -19,12 +25,12 @@ During sequence execution following methods are called.
 | Method type |Methods|Description|      
 |:-----------|:---------|:---------|     
 |task | pre_start | 
-|task | pre_body |  
+|task | pre_body |  This is intended to be executed before the body method|  
 |task | pre_do |  
 |function|mid_do|
-|task|body|
+|task|body| It is the content of the body method that determines what the sequence does |  
 |function|post_do|
-|task|post_body|
+|task|post_body| This is intended to be executed after the body method |
 |task|post_start|
 
 **Note**  
