@@ -4,7 +4,6 @@ The Concept of UVM Sequnce-do_macros() is same as that of UVM Sequence-start(). 
 
 Let us see the sequence diagram
 
-![seq_using_uvm_do](https://user-images.githubusercontent.com/113416951/198830893-bb1dae7b-6221-4a85-89da-688af51e1e84.png)
 
 * **Example**
 
