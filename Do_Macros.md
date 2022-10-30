@@ -89,8 +89,13 @@ Let us see the sequence diagram
 
 
 **Explaination**:-
-In the above code the classes sequence1, sequence2 are extended from uvm_sequence,  with pre_body(), body(), post_body statements.
-Let's check what happens when to call only sequence2 in test.
+In the above code the classes sequence1, sequence2 are extended from uvm_sequence,  with pre_body(), body(), post_body statements. Generally Pre_body statements are executed before the task_body and the post_body statements are executed after the task_body.     
+
+In our example we used do_macros that is uvm_do(req) and uvm_do(seq) to execute the statements of a particular phase and we also extended test class from uvm_test, then we declared the constructor method during its build_phase.  
+
+ we have used phase.raise_objection and  phase.drop_objection to clear the conflicts between the sequencer and the driver which means during the execution of statements of the sequencer and the driver, driver statements are executed prior to sequencer which is a improper execution. Always driver statements should be executed after the execution of sequencer statements. So this type of execution can be achieved by using ithis objection library.  
+
+Now we will check what happens when to call only sequence2 in test.
 
 
 * **Output Snap:- **
