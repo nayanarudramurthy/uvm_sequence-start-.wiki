@@ -103,14 +103,23 @@ During sequence execution following methods are called.
 
           virtual task run_phase(uvm_phase phase);
            s.start(env.a.seqr,null,0,1); // call_pre_post = 1
-          endtask    
+          endtask      
+
+
+In the above example, we extended sequence1 from the uvm_sequence and for that, we created a factory in the method by using the create method. Also we have initialized the Factory registration Macro after that we declared the constructor method.A test class is extended using  uvm_test class and inside that test class we declared the handle for sequence class as s and during its run phase we defined start method using sequence_handle.start().  
+
+When start method is called, in the background pre_body, post body, pre_do, mid_do, post_do are created and it is executed internally. In case if we declare any statements inside this function even it is executed along with the task body.     
 
 **Output**  
 
  If call_pre_post = 1, pre_body and post_body will be executed.   
-![call_pre_post = 1](https://user-images.githubusercontent.com/113421183/198844958-c1d1e7f5-bf07-48f0-bb52-ebd5cbf4905e.png)
+![call_pre_post = 1](https://user-images.githubusercontent.com/113421183/198844958-c1d1e7f5-bf07-48f0-bb52-ebd5cbf4905e.png)  
+
+  During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 1. This makes the start method to create pre_body and post_body along with all do macros.
 
  If call_pre_post = 0, pre_body and post_body will not be executed.   
-![call_pre_post = 0](https://user-images.githubusercontent.com/113421183/198844979-b15a45dd-e04e-4e4f-8841-f5c70fb6ff1e.png)
+![call_pre_post = 0](https://user-images.githubusercontent.com/113421183/198844979-b15a45dd-e04e-4e4f-8841-f5c70fb6ff1e.png)  
+
+During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 0. This makes the start method to create only do_macros leaving the pre and post body.  
 
 
