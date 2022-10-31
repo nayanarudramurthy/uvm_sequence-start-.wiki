@@ -5,6 +5,17 @@ The Concept of UVM Sequnce-do_macros() is same as that of UVM Sequence-start(). 
 Let us see the sequence diagram
 
 
+![flow chart me iodraw drawio (1)](https://user-images.githubusercontent.com/113416951/198946129-fda9a8dd-bcc4-4e03-952c-803b01edd228.png)
+
+
+Explaination:-
+Here in the above flow-chart as we can observe that, since we are calling sequence2 it is undergoing only through it's pre-body(), body(), post-body.   
+But not sequence1.
+
+
+
+
+
 * **Example**
 
              class sequence1 extends uvm_sequence #(transaction);
@@ -100,8 +111,9 @@ Now we will check what happens when to call only sequence2 in test.
 
 * **Output Snap:- **
 
+![Screenshot (421)](https://user-images.githubusercontent.com/113416951/198947749-71f7a02b-cde1-4756-8473-73f834e4453a.png)
 
-![Screenshot (420)](https://user-images.githubusercontent.com/113416951/198832008-c2abaef9-322e-4c90-9b17-9f8695a04680.png)
+
 
 
 > **Output Explaination:-**
