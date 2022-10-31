@@ -115,11 +115,11 @@ When start method is called, in the background pre_body, post body, pre_do, mid_
  If call_pre_post = 1, pre_body and post_body will be executed.   
 ![call_pre_post = 1](https://user-images.githubusercontent.com/113421183/198844958-c1d1e7f5-bf07-48f0-bb52-ebd5cbf4905e.png)  
 
-  During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 1. This makes the start method to create pre_body and post_body along with all do macros.
+*  During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 1. This makes the start method to create pre_body and post_body along with all do macros.
 
  If call_pre_post = 0, pre_body and post_body will not be executed.   
 ![call_pre_post = 0](https://user-images.githubusercontent.com/113421183/198844979-b15a45dd-e04e-4e4f-8841-f5c70fb6ff1e.png)  
 
-During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 0. This makes the start method to create only do_macros leaving the pre and post body.  
+* During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 0. This makes the start method to create only do_macros leaving the pre and post body.  
 
 
