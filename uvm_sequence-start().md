@@ -24,14 +24,14 @@ During sequence execution following methods are called.
 
 | Method type |Methods|Description|      
 |:-----------|:---------|:---------|     
-|task | pre_start | 
+|task | pre_start | It is a user-definable callback that is called before the optional execution of the pre_body task.|
 |task | pre_body |  This is intended to be executed before the body method|  
-|task | pre_do |  
-|function|mid_do|
+|task | pre_do | It is a user-definable callback task that is called on parent sequence (if any) before the item is randomized and after sequence has issued wait_for_grant() call.|
+|function|mid_do| It is a user-definable callback function that is called after the sequence item is randomized, and just before the item is sent to the driver.|
 |task|body| It is the content of the body method that determines what the sequence does |  
-|function|post_do|
+|function|post_do|It is a user-definable callback function that is called after completing the item using either put or item_done methods.|
 |task|post_body| This is intended to be executed after the body method |
-|task|post_start|
+|task|post_start| It is a user-definable callback that is called after the optional execution of the post_body task.|
 
 **Note**  
    1. mid_do and post_do are always function.       
@@ -123,3 +123,4 @@ When start method is called, in the background pre_start, post_start, pre_body, 
 * During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 0. This makes the start method to create only do sub_macros leaving the pre and post body.  
 
 
+|
