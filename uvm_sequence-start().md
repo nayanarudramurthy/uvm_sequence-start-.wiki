@@ -37,7 +37,7 @@ During sequence execution following methods are called.
    1. mid_do and post_do are always function.       
    2. pre_start and post_start are always called.   
 
-**Example**   
+**Example 1**   
 
         class sequence1 extends uvm_sequence#(transaction);   
           `uvm_object_utils(sequence1)   
@@ -123,4 +123,71 @@ When start method is called, in the background pre_start, post_start, pre_body, 
 * During the run_phase of test class we declared start method and inside that we declared call_pre_post argument value as 0. This makes the start method to create only do sub_macros leaving the pre and post body.  
 
 
-|
+* # Nested Sequence:-
+**Example 2:-**
+
+              class sequence1 extends uvm_sequence #(transaction);
+             `uvm_object_utils(sequence1)
+
+              function new(input string name="sequence1");
+              super.new(name);
+              endfunction
+              virtual task pre_body();
+             `uvm_info("SEQ1","Pre-Body",UVM_NONE)
+              endtask
+
+              virtual task body();
+             `uvm_info("SEQ1","Body",UVM_NONE)
+              endtask
+
+              virtual task post_body();
+              `uvm_info("SEQ1","Post_Body",UVM_LOW) 
+              endtask
+              endclass
+
+              class sequence2 extends uvm_sequence #(transaction);
+              `uvm_object_utils(sequence2)
+              sequence1 seq;
+              function new(input string name="sequence2");
+              super.new(name);
+              endfunction
+              virtual task pre_body();
+              `uvm_info("SEQ2","Pre-Body",UVM_NONE)
+              endtask
+
+              virtual task body();
+              `uvm_info("SEQ2","Body",UVM_NONE)
+              seq=sequence1::type_id::create("seq");
+              seq.start(null);
+
+              endtask
+
+              virtual task post_body();
+              `uvm_info("SEQ2","Post_Body",UVM_LOW)
+              endtask
+              endcalss
+
+
+**Explaination:-**
+The above example is same as that of example2 slight change is that,  we are extending sequence1, sequence2 from uvm_sequence. Inside sequence2 we are calling sequence1 using start() method.  When start method is called, in the background pre_body, body, post_body are created and it is executed internally.  
+
+
+Output Snap:-
+
+![Screenshot (422)](https://user-images.githubusercontent.com/113416951/198956589-5f05f18c-6fe2-40d5-aea8-2d1176edf7c6.png)
+
+
+
+**Explaination:-**
+When we are calling sequence1 inside sequence2.  Execution flow is in a way that first the pre_body and body statements of sequence2 are executed and then, pre_body,body, post_body statements are getting executed. Lastly, the post_body statement of sequence2 is getting executed.
+
+
+**Flowchart:-**
+
+![Untitled Diagram-Page-17 drawio](https://user-images.githubusercontent.com/113416951/198958804-8e940eec-34b2-462c-a817-2c5411b5269a.png)
+
+
+
+**Note:-**No statements are getting skipped using start() method.
+
+
