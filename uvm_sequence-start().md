@@ -191,7 +191,7 @@ When we are calling sequence1 inside sequence2.  Execution flow is in a way that
 **Note:-**No statements are getting skipped using start() method.
 
 
-# **# Do_Macros**
+**# Do_Macros**
 
 The Concept of UVM Sequnce-do_macros() is same as that of UVM Sequence-start(). But the only difference is here instead of start we use do_macros().
 
@@ -203,7 +203,7 @@ Let us see the sequence diagram
 Explaination:- Here in the above flow-chart as we can observe that, since we are calling sequence2 it is undergoing only through it's pre-body(), body(), post-body.
 But not sequence1.
 
-Example
+Example:-
 
        class sequence1 extends uvm_sequence #(transaction);
          `uvm_object_utils(sequence1)
