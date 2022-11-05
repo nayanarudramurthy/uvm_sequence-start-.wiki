@@ -1,4 +1,22 @@
-Transaction level modeling (TLM) is a standard mechanism to communicate data between components. It handles the entire process of communication.    
+Transaction level modeling (TLM) is a standard mechanism to communicate data between components. It handles the entire process of communication.
+Here data is represented as transactions that will flow in and out of different components via special ports called TLM interfaces.   
+
+### TLM provides    
+1. unidirectional, bidirectional, or broadcasting manner communication between components.   
+2. One component to multiple components connection.    
+3. The mechanism uses task and function methods to establish a connection.    
+4. FIFO can hold transactions and get them based on the requirement.    
+5. Connection to systemC.   
+
+### Advantages of TLM    
+1. Reusable in different verification environments.   
+2. Ports can be replaced easily by changing port declaration and methods.   
+
+
+
+
+
+   
 There are two scenarios:  
 1. Control flow: This flow initiates transactions.    
 2. Data flow:  This flow says the data flow between components.    
