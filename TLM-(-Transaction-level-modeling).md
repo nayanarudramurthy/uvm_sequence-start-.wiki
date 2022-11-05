@@ -29,3 +29,19 @@ There are two scenarios:
 
 Component A initiates the transaction and sends a request to Component B if the data flow is from Component A to Component B then such kind of scenario could be implemented with put operation.    
 
+## TLM Blocking put port    
+There are 3 classes in put operation:  
+1. uvm_blocking_put_port  
+      This class will be used inside the class which initiates transaction.   
+    `uvm_blocking_put_port #(parameter) port_inst`    
+  
+2. uvm_blocking_put_export   
+      This class will be used inside the class which will respond to the transaction.    
+     `uvm_blocking_put_export #(parameter) export_inst`     
+
+3. uvm_blocking_put_imp    
+      This class handles the entire process of communication. It consists of the methods that could be used to send the data between port and export.   
+      `uvm_blocking_put_imp #(parameter , current_class_name) imp_inst`     
+
+**Note**   
+Export cannot be the end point of the communication, the last port must be implementation.
