@@ -1,5 +1,8 @@
 Transaction level modeling (TLM) is a standard mechanism to communicate data between components. It handles the entire process of communication.
 Here data is represented as transactions that will flow in and out of different components via special ports called TLM interfaces.   
+There are two scenarios:  
+1. Control flow: This flow initiates transactions.    
+2. Data flow:  This flow says the data flow between components.
 
 ### TLM provides    
 1. unidirectional, bidirectional, or broadcasting manner communication between components.   
@@ -17,9 +20,7 @@ Here data is represented as transactions that will flow in and out of different 
 
 
    
-There are two scenarios:  
-1. Control flow: This flow initiates transactions.    
-2. Data flow:  This flow says the data flow between components.    
+    
 
 ### put operation   
 
