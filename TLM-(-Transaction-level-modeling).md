@@ -9,7 +9,7 @@ There are two scenarios:
 2. One component to multiple components connection.    
 3. The mechanism uses task and function methods to establish a connection.    
 4. FIFO can hold transactions and get them based on the requirement.    
-5. Connection to systemC.   
+5. Connection to different programming language.   
 
 ### Advantages of TLM    
 1. Reusable in different verification environments.   
