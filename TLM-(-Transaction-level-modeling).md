@@ -24,5 +24,8 @@ There are two scenarios:
 
 ### put operation   
 
+![put drawio](https://user-images.githubusercontent.com/113421183/200116693-5eca5ecc-a52b-497f-a558-03a8016d3535.png)
+
+
 Component A initiates the transaction and sends a request to Component B if the data flow is from Component A to Component B then such kind of scenario could be implemented with put operation.    
 
