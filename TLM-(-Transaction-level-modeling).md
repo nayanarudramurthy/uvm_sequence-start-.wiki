@@ -131,3 +131,11 @@ Export cannot be the endpoint of the communication, the last port must be implem
        endmodule
 
 
+**Output snap**   
+ 
+![blocking_put](https://user-images.githubusercontent.com/113421183/200134576-d65cc2f0-6ba2-4640-9a31-89299337883c.png)
+
+
+If the implementation is not declared.    
+![without_imp](https://user-images.githubusercontent.com/113421183/200134891-b89667f7-9f40-49ba-b9ee-d6268c11264a.png)
+
