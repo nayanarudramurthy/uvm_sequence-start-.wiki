@@ -22,12 +22,15 @@ There are two scenarios:
    
     
 
-## put operation   
+## put operation  
+Using TLM `put` port any component can send data to another component. Implementation of the `put` port must be defined in receiving component.    
 
 ![put drawio](https://user-images.githubusercontent.com/113421183/200116693-5eca5ecc-a52b-497f-a558-03a8016d3535.png)
 
 
 Component A initiates the transaction and sends a request to Component B if the data flow is from Component A to Component B then such kind of scenario could be implemented with put operation.    
+
+The port can be either blocking or nonblocking, it will decide whether the `put` method will block the execution in the initiator until the responder accepts the object.   
 
 ## TLM Blocking put port    
 There are 3 classes in put operation:  
