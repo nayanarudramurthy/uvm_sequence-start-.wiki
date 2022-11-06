@@ -221,17 +221,18 @@ Instead of `put` here we use `try_put` to know whether the put was successful an
          end
        endmodule     
 
-Declared and created TLM port in Component1.  
-Declared and created TLM IMP port in Component2.    
-Connect TLM port and IMP port in env class.    
-Call the interface method in component1 to send the transaction(port.try_put(data))   
-Implement an interface method in componennt2 to receive the transaction. `try_put` and `can_put` methods must be implemented since it is a nonblocking port method that has to be a function not a task.   
+* Declared and created TLM port in Component1.  
+* Declared and created TLM IMP port in Component2.    
+* Connect TLM port and IMP port in env class.    
+* Call the interface method in component1 to send the transaction(port.try_put(data))   
+* Implement an interface method in componennt2 to receive the transaction. `try_put` and `can_put` methods must be implemented since it is a nonblocking port method that has to be a function not a task.   
 
 
 
 
 
 **Output snap**   
+
 ![nonblocking_put](https://user-images.githubusercontent.com/113421183/200186931-1ee06281-3737-4ec2-bbfa-18a3c193aa83.png)
 
 
