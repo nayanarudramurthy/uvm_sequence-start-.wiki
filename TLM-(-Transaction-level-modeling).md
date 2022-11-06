@@ -27,7 +27,7 @@ Here data is represented as transactions that will flow in and out of different 
 Using TLM `put` port any component can send data to another component. Implementation of the `put` port must be defined in receiving component.    
 
 ![put drawio](https://user-images.githubusercontent.com/113421183/200116693-5eca5ecc-a52b-497f-a558-03a8016d3535.png)   
-Port will always be the initiator and export will always be the responder 
+Port will always be the initiator and export will always be the responder      
 There are two scenarios:  
 1. Control flow: This flow initiates transactions.    
 2. Data flow:  This flow says the data flow between components.
@@ -148,5 +148,9 @@ Here the data which is sent is 20 from Component1 and Component2 receives the da
 
    
 ![without_imp](https://user-images.githubusercontent.com/113421183/200134891-b89667f7-9f40-49ba-b9ee-d6268c11264a.png)    
-If the implementation is not declared there will be error.
+If the implementation is not declared there will be an error.      
+
+
+## TLM Nonblocking put port    
+ 
 
