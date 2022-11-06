@@ -38,6 +38,8 @@ Component A initiates the transaction and sends a request to Component B if the 
 The port can be either blocking or nonblocking, it will decide whether the `put` method will block the execution in the initiator until the responder accepts the object.   
 
 ## TLM Blocking put port    
+
+In Blocking put port the `put` method will block the execution in the sender until the receiver accepts the object.     
 There are 3 classes in put operation:  
 1. uvm_blocking_put_port  
       This class will be used inside the class which initiates transactions.   
@@ -137,7 +139,7 @@ Export cannot be the endpoint of the communication, the last port must be implem
 
 
 Here data has some value that is of int type so that will be sent from one component to another component. `uvm_blocking_put_port` must be declared inside the class which is sending data, here it is Component1. `uvm_blocking_put_export` and `uvm_blocking_put_imp` must be declared inside the class which is receiving the data in the example it is Component2. The port has to be instantiated with the `new()` method inside the build_phase of the same component.    
-In the Component1 class, a handle for the `put_port` class must be created, and using that handle data will be sent by calling the `put()` method. In the Component2 class, a handle for the `put_export` and `put_imp` will be created. Since port declaration blocking is in nature, `put` implementation is a task that has to be defined in this component. In the higher level connect all the ports inside connect_phase.
+In the Component1 class, a handle for the `put_port` class must be created, and using that handle data will be sent by calling the `put()` method. In the Component2 class, a handle for the `put_export` and `put_imp` will be created. Since port declaration blocking is in nature, `put` implementation is a task that has to be defined in the receiver class. In the higher level connect all the ports inside connect_phase.
  
 **Output snap**   
  
@@ -152,5 +154,7 @@ If the implementation is not declared there will be an error.
 
 
 ## TLM Nonblocking put port    
+Similar to blocking in nonblocking `uvm_nonblocking_put_port` must be declared and created inside the sender class. `uvm_nonblocking_put_imp`  must be declared and created inside receiving class. 
+Instead of `put` here we use `try_put` to know whether the put was successful and `can_put` to see if the receiver is ready to accept the transfer. 
  
 
