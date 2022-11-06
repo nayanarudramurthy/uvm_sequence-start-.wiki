@@ -131,6 +131,11 @@ Export cannot be the endpoint of the communication, the last port must be implem
        endmodule
 
 
+Here data has some value that is of int type so that will be sent from one component to another component. `uvm_blocking_put_port` must be declared inside the class which is sending data, here it is Component1. `uvm_blocking_put_export` and `uvm_blocking_put_imp` must be declared inside the class which is receiving the data in the example it is Component2. The port has to be instantiated with the `new()` method inside the build_phase of the same component.    
+In the Component1 class, a handle for the `put_port` class must be created, and using that handle data will be sent by calling the `put()` method.    
+In the Component2 class, a handle for the `put_export` and `put_imp` will be created. Since port declaration blocking in nature, `put` implementation is a task that has to be defined in this component.    
+In the higher level connect all the ports inside connect_phase.
+ 
 **Output snap**   
  
 ![blocking_put](https://user-images.githubusercontent.com/113421183/200134576-d65cc2f0-6ba2-4640-9a31-89299337883c.png)
