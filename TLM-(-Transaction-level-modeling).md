@@ -1,19 +1,20 @@
 Transaction level modeling (TLM) is a standard mechanism to communicate data between components. It handles the entire process of communication.
-Here data is represented as transactions that will flow in and out of different components via special ports called TLM interfaces.   
-There are two scenarios:  
-1. Control flow: This flow initiates transactions.    
-2. Data flow:  This flow says the data flow between components.
+Here data is represented as transactions that will flow in and out of different components via special ports called TLM interfaces.    
+
+
+
+
 
 ### TLM provides    
 1. unidirectional, bidirectional, or broadcasting manner communication between components.   
 2. One component to multiple components connection.    
 3. The mechanism uses task and function methods to establish a connection.    
 4. FIFO can hold transactions and get them based on the requirement.    
-5. Connection to different programming language.   
+5. Connection to different programming languages.   
 
 ### Advantages of TLM    
 1. Reusable in different verification environments.   
-2. Ports can be replaced easily by changing port declaration and methods.   
+2. Ports can be replaced easily by changing port declarations and methods.   
 
 
 
@@ -25,7 +26,11 @@ There are two scenarios:
 ## put operation  
 Using TLM `put` port any component can send data to another component. Implementation of the `put` port must be defined in receiving component.    
 
-![put drawio](https://user-images.githubusercontent.com/113421183/200116693-5eca5ecc-a52b-497f-a558-03a8016d3535.png)
+![put drawio](https://user-images.githubusercontent.com/113421183/200116693-5eca5ecc-a52b-497f-a558-03a8016d3535.png)   
+Port will always be the initiator and export will always be the responder 
+There are two scenarios:  
+1. Control flow: This flow initiates transactions.    
+2. Data flow:  This flow says the data flow between components.
 
 
 Component A initiates the transaction and sends a request to Component B if the data flow is from Component A to Component B then such kind of scenario could be implemented with put operation.    
@@ -35,7 +40,7 @@ The port can be either blocking or nonblocking, it will decide whether the `put`
 ## TLM Blocking put port    
 There are 3 classes in put operation:  
 1. uvm_blocking_put_port  
-      This class will be used inside the class which initiates transaction.   
+      This class will be used inside the class which initiates transactions.   
     `uvm_blocking_put_port #(parameter) port_inst`    
   
 2. uvm_blocking_put_export   
