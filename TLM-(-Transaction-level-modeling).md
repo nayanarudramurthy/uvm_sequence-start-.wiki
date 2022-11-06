@@ -155,6 +155,74 @@ If the implementation is not declared there will be an error.
 
 ## TLM Nonblocking put port    
 Similar to blocking in nonblocking `uvm_nonblocking_put_port` must be declared and created inside the sender class. `uvm_nonblocking_put_imp`  must be declared and created inside receiving class. 
-Instead of `put` here we use `try_put` to know whether the put was successful and `can_put` to see if the receiver is ready to accept the transfer. 
+Instead of `put` here we use `try_put` to know whether the put was successful and `can_put` to see if the receiver is ready to accept the transfer.   
+
+**Example**   
+  
+       class component1 extends uvm_component;
+        `uvm_component_utils(component1)
+  
+        int data = 12;
+  
+        uvm_nonblocking_put_port #(int) port;
  
+        function new(input string path = "component1", uvm_component parent = null);
+         super.new(path, parent);
+        endfunction
+ 
+        virtual function void build_phase(uvm_phase phase);
+         super.build_phase(phase);
+         port  = new("port", this);
+        endfunction
+ 
+        task main_phase(uvm_phase phase);
+         phase.raise_objection(this);
+         repeat(2)begin
+         int trans;
+         trans = port.try_put(data);
+         `uvm_info("PROD" , $sformatf("Data Sent : %0d", data), UVM_NONE);
+         if(trans)
+           `uvm_info("non blocking",$sformatf("transaction completed"), UVM_MEDIUM)
+         else
+           `uvm_info("non blocking",$sformatf("transaction failed"), UVM_MEDIUM)
+         end
+         phase.drop_objection(this);
+ 
+        endtask
+ 
+       endclass
+
+       class component2 extends uvm_component;
+        `uvm_component_utils(component2)
+ 
+        uvm_nonblocking_put_imp #(int, component2) imp;
+        function new(input string path = "component2", uvm_component parent = null);
+         super.new(path, parent);
+        endfunction
+ 
+        virtual function void build_phase(uvm_phase phase);
+         super.build_phase(phase);
+         imp = new("imp", this);
+        endfunction
+ 
+        virtual function try_put(int datar);
+         `uvm_info("CONS" , $sformatf("Data Rcvd : %0d", datar), UVM_NONE);
+          return 1;
+        endfunction
+      
+        virtual function bit can_put();
+        endfunction
+ 
+       endclass
+ 
+       module tb;
+         initial begin
+         run_test("test");
+         end
+       endmodule     
+
+
+
+
+
 
