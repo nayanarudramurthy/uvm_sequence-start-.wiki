@@ -151,10 +151,11 @@ The output for blocking put operation is shown below.
 Here the data which is sent is 20 from Component1 and Component2 receives the data. Here both export and implementation port has been used. We can do without using export but an implementation port must be used.
 
 
-   
+* The below snap shows the output for blocking put without imp port.  
+  
 ![without_imp](https://user-images.githubusercontent.com/113421183/200134891-b89667f7-9f40-49ba-b9ee-d6268c11264a.png)    
-If the implementation is not declared there will be an error.      
-
+     
+If the implementation is not declared there will be an error.    
 
 ## TLM Nonblocking put port    
 Similar to blocking in nonblocking `uvm_nonblocking_put_port` must be declared and created inside the sender class. `uvm_nonblocking_put_imp`  must be declared and created inside receiving class. 
@@ -236,6 +237,7 @@ Instead of `put` here we use `try_put` to know whether the put was successful an
 
 **Output snap**   
 The output for the nonblocking put operation is shown below. 
+
 ![nonblocking_put](https://user-images.githubusercontent.com/113421183/200186931-1ee06281-3737-4ec2-bbfa-18a3c193aa83.png)      
  
 Here both `try_put` and `can_put` have been used, if `can_put` is not used means a run time error will arise. `can_put` just say whether the receiver is ready to accept the transaction or not.   
