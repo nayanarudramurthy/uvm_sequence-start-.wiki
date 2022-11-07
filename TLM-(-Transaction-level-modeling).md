@@ -236,7 +236,8 @@ Instead of `put` here we use `try_put` to know whether the put was successful an
 **Output snap**   
 
 ![nonblocking_put](https://user-images.githubusercontent.com/113421183/200186931-1ee06281-3737-4ec2-bbfa-18a3c193aa83.png)
-
+The output for the nonblocking put operation is shown above.  
+Here both `try_put` and `can_put` have been used, if `can_put` is not used means a run time error will arise. `can_put` just say whether the receiver is ready to accept the transaction or not.   
 
 
 
