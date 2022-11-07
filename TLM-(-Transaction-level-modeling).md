@@ -145,6 +145,7 @@ In the Component1 class, a handle for the `put_port` class must be created, and 
  
 **Output snap**   
  
+The output for blocking put operation is shown below.    
 ![blocking_put](https://user-images.githubusercontent.com/113421183/200134576-d65cc2f0-6ba2-4640-9a31-89299337883c.png)
 
 Here the data which is sent is 20 from Component1 and Component2 receives the data. Here both export and implementation port has been used. We can do without using export but an implementation port must be used.
@@ -234,9 +235,9 @@ Instead of `put` here we use `try_put` to know whether the put was successful an
 
 
 **Output snap**   
-
-![nonblocking_put](https://user-images.githubusercontent.com/113421183/200186931-1ee06281-3737-4ec2-bbfa-18a3c193aa83.png)
-The output for the nonblocking put operation is shown above.  
+The output for the nonblocking put operation is shown below. 
+![nonblocking_put](https://user-images.githubusercontent.com/113421183/200186931-1ee06281-3737-4ec2-bbfa-18a3c193aa83.png)      
+ 
 Here both `try_put` and `can_put` have been used, if `can_put` is not used means a run time error will arise. `can_put` just say whether the receiver is ready to accept the transaction or not.   
 
 
