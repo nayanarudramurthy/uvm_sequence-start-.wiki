@@ -1,5 +1,7 @@
 Transaction level modeling (TLM) is a standard mechanism to communicate data between components. It handles the entire process of communication.
 Here data is represented as transactions that will flow in and out of different components via special ports called TLM interfaces.    
+![Untitled design (1)](https://user-images.githubusercontent.com/113421183/200229326-c6273cdd-77fe-45a1-9bde-d8e15bfd189c.gif)
+
 
 
 
