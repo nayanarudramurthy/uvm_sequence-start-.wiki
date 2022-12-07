@@ -1,5 +1,5 @@
 # Advanced Peripheral bus (APB)   
-_The Advanced Microcontroller Bus Architecture (AMBA)_ protocol family includes the_ Advanced Peripheral Bus (APB)_. It is a single-channel protocol that defines a low-cost interface that is designed to use the least amount of power and reduce interface complexity.   
+_The Advanced Microcontroller Bus Architecture (AMBA)_ protocol family includes the _Advanced Peripheral Bus (APB)_ . It is a single-channel protocol that defines a low-cost interface that is designed to use the least amount of power and reduce interface complexity.   
 APB is not pipelined. It is used to connect to peripherals with limited bandwidth that don't need the AXI protocol's high performance. In APB, signal transitions are mainly represented at the rising edge of the clock. Every transfer in APB takes a minimum of two clock cycles.     
 
 There are three versions of APB    
