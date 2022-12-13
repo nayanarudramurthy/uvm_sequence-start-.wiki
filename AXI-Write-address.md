@@ -94,6 +94,69 @@ In AXI4, the AxLOCK signal consists of one bit, with the following values:
 • 0b1 - Exclusive     
 
 
+### 6.Cache Memory Access  
+ **Bufferable**
+ **Modifiable**
+**Write Allocate**
+**Read Allocate**  
+
+**AxCACHE [0] (B)** is the bufferable bit.   
+When this bit is set to 1, the interconnect or any component can delay the transaction from reaching its 
+final destination for any number of cycles. 
+The bufferable bit indicates whether the response can come from an intermediate point, or 
+whether the response must come from the destination slave.   
+
+**AxCACHE [1]** is the cacheable bit in AXI3 or the modifiable bit in AXI4.  
+This bit indicates that the attributes of a transaction at the final destination do not have to match 
+the attributes of the original transaction. 
+For writes, setting the modifiable bit means that several different writes can be merged, or a 
+single write can be broken into multiple transactions. 
+For reads, setting the modifiable bit means that the contents of a location can be prefetched, or 
+the values from a single fetch can be used for multiple read transactions.   
+
+**AxCACHE [2]** is the RA bit.
+The RA bit indicates that on a read, the allocation of the transaction is recommended, but not 
+mandatory. 
+If either AxCACHE [2] or AxCACHE [3] is asserted, then the transaction must be looked up in a 
+cache as it could have been allocated in this cache by another master.  
+
+**AxCACHE [3]** is the WA bit.
+The WA bit indicates that on a write, the allocation of the transaction is recommended, but not 
+mandatory. 
+If either AxCACHE [2] or AxCACHE [3] is asserted, then the transaction must be looked up in a 
+cache as it could have been allocated in this cache by another master.  
+
+### 7. Quality of service  
+
+Quality of service allows you to prioritize transactions allowing you to improve system performance,
+by ensuring that more important transactions are dealt with higher priority. 
+There is two quality of service signals:
+** AWQOS is sent on the Write Address channel for each write transaction.
+** ARQOS is sent on the Read Address channel for each read transaction.  
+Both signals are 4 bits wide, where the value 0x0 indicates the lowest priority and the value 0xF
+indicates the highest priority. 
+
+### 8.Region Signaling  
+
+Region signaling is a new optional feature in AXI4.  
+When you use region identifiers, it means that a single physical interface on a slave can provide 
+multiple logical interfaces. Each logical interface can have a different location in the system address 
+map. 
+When the region identifier is used, the slave does not have to support the address decode between 
+the different logical interfaces. 
+Region signaling uses two 4-bit region identifiers, AWREGION and ARREGION. These regions 
+identifiers can uniquely identify up to 16 different regions. 
+
+   
+
+
+
+
+
+
+
+
+
 
 
 
