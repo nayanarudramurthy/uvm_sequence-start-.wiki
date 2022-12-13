@@ -77,11 +77,11 @@ Value| Burst type| Usage notes| Length (number of transfers)| Alignment
 ### 5. Atomic accesses with the lock signal   
 The AxLOCK signal is used to indicate when atomic accesses are being performed.    
 The AXI protocol provides two mechanisms to support atomicity:    
-• Locked accesses   
+_• Locked accesses   _
 A locked transfer locks the channel, which remains locked until an unlocked transfer is generated. When a master uses the AxLOCK signals for a transaction to show that it is a locked transaction, then the interconnect must ensure that only that master can access the targeted slave region,
 until an unlocked transaction from the same master completes.    
 Only AXI3 supports locked accesses. AXI4 does not support locked accesses.     
-• Exclusive accesses     
+_• Exclusive accesses     _
 Exclusive accesses are more efficient than locked transactions, and they allow multiple masters to access a slave at the same time.    
 Because locked accesses are not as efficient as exclusive accesses, and most components do not require locked transactions, they have been removed from the AXI4 protocol.      
 In AXI3, the AxLOCK signal consists of two bits with the following values:      
