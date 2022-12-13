@@ -12,4 +12,51 @@
 |AWQoS[3:0]| Master| AXI4| Use to prioritize the transactions|
 |AWREGION[3:0]| Master| AXI4| Region identifier|
 |AWVALID| Master| AXI3 and AXI4| Use to validate the associated signal in order to pass valid information.| 
-|AWREADY| Slave| AXI3 and AXI4| Indicates weather slave is ready for the transactions.|
+|AWREADY| Slave| AXI3 and AXI4| Indicates weather slave is ready for the transactions.|    
+
+## Descriptions   
+### 1. Transfer IDs        
+The AXI protocol defines an ID signals bus for each channel. Marking each transaction with an ID gives the possibility to complete transactions out of order. The use of transfer IDs enables the implementation of a high-performance to interconnect, maximizing data throughput and system efficiency. This feature can also improve system performance because it reduces the effect of transaction latency.          
+The ID signal buses are as follows:           
+• AWID   
+• WID    
+• BID  
+• ARID   
+• RID   
+According to the AXI protocol specifications, all transactions with a given ID must be ordered. However, there is no restriction on the ordering of transactions with different IDs.    
+When working with transfer IDs, follow these rules:    
+• All transfers must have an ID.    
+• All transfers in a transaction must have the same ID.    
+• Masters can support multiple IDs for multiple threads.   
+• Slaves generally need a configurable ID width.    
+You should also remember these two important AXI parameters for ID signals:    
+• The write ID width, which is the number of bits used for the AWID, WID and BID buses    
+• The read ID width, which is the number of bits used for the ARID and RID buses     
+
+### 2. Atomic accesses with the lock signal   
+The AxLOCK signal is used to indicate when atomic accesses are being performed.    
+The AXI protocol provides two mechanisms to support atomicity:    
+• Locked accesses   
+A locked transfer locks the channel, which remains locked until an unlocked transfer is generated. When a master uses the AxLOCK signals for a transaction to show that it is a locked transaction, then the interconnect must ensure that only that master can access the targeted slave region,
+until an unlocked transaction from the same master completes.    
+Only AXI3 supports locked accesses. AXI4 does not support locked accesses.     
+• Exclusive accesses     
+Exclusive accesses are more efficient than locked transactions, and they allow multiple masters to access a slave at the same time.    
+Because locked accesses are not as efficient as exclusive accesses, and most components do not require locked transactions, they have been removed from the AXI4 protocol.      
+In AXI3, the AxLOCK signal consists of two bits with the following values:      
+• 0b00 - Normal   
+• 0b01 - Exclusive    
+• 0b10 - Locked    
+• 0b11 - Reserved     
+In AXI4, the AxLOCK signal consists of one bit, with the following values:    
+• 0b0 - Normal     
+• 0b1 - Exclusive     
+
+
+
+
+
+
+
+
+
