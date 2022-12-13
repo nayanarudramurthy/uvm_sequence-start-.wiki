@@ -1,6 +1,4 @@
-###  Read address channel(AR)  
-
- 
+##  Read Address Channel(AR)  
 
 Signals | Source | Supporting Version | Description | 
 -- | -- | --| --|
@@ -18,10 +16,7 @@ ARVALID | Master | AXI3 and AXI4 | Use to validate the associated signal in orde
 ARREADY |slave | AXI3 and AXI4 |Indicates whether the slave is ready for the transactions |
 
 
-
-
-
-### Write address channel(AW)      
+## Write Address Channel(AW)      
 |Signals| Source| Supporting version| Description|    
 |-----|-------|-------|--------|   
 |AWID[x:0]| Master| AXI3 and AXI4| Provides ID for each transaction|      
@@ -38,7 +33,7 @@ ARREADY |slave | AXI3 and AXI4 |Indicates whether the slave is ready for the tra
 |AWREADY| Slave| AXI3 and AXI4| Indicates whether the slave is ready for the transactions.|    
 
 
-### Read data Signals(RD)      
+### Read Data Signals(RD)      
 |Signals| Source| Supporting version| Description|    
 |-----|-------|-------|--------|   
 |RID[x:0]| slave |AXI3 and AXI4 |Provides ID for each read transaction|
