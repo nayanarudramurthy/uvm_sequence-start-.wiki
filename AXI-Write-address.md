@@ -33,7 +33,17 @@ You should also remember these two important AXI parameters for ID signals:
 • The write ID width, which is the number of bits used for the AWID, WID and BID buses    
 • The read ID width, which is the number of bits used for the ARID and RID buses     
 
-### 2. Atomic accesses with the lock signal   
+### 2. Data length   
+AxLEN describes the length of the transaction in the number of transfers.    
+• For AXI3, AxLEN[3:0] has 4 bits, which specifies a range of 1-16 transfers in a transaction.   
+• For AXI4, AxLEN[7:0] has 8 bits, which specifies a range of 1-256 data transfers in a transaction.     
+
+### 3. Data size   
+
+
+### 4. Burst type    
+
+### . Atomic accesses with the lock signal   
 The AxLOCK signal is used to indicate when atomic accesses are being performed.    
 The AXI protocol provides two mechanisms to support atomicity:    
 • Locked accesses   
